@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1.3.2">
   <link rel="stylesheet" href="mapa-locacoes.css?v=1">
+<link rel="stylesheet" href="databook-demo.css">
 </head>
 <body>
   <div class="app-shell">
@@ -30,6 +31,7 @@
         <a class="nav-link" href="#climate" data-section="climate"><span data-icon="cloud"></span>Clima</a>
         <a class="nav-link" href="#quotes" data-section="quotes"><span data-icon="layers"></span>Cotações <b id="nav-quote-count">0</b></a>
         <a class="nav-link" href="#fiscal" data-section="fiscal"><span data-icon="receipt"></span>Notas fiscais <b id="nav-nf-count">0</b></a>
+        <a class="nav-link" href="#databook" data-section="databook"><span data-icon="file"></span>Databook <b style="font-size:10px">DEMO</b></a>
         <a class="nav-link" href="#financial" data-section="financial"><span data-icon="wallet"></span>Financeiro</a>
       </nav>
       <div class="sidebar-footer">
@@ -291,7 +293,7 @@
       </section>
 
       <section class="content quote-view" id="quotes" hidden><div id="quotation-tool"></div></section>
-    </main>
+    <div class="content" id="databook" hidden><div class="db-hero"><div><span class="db-label">ENCERRAMENTO DA OBRA · DEMONSTRAÇÃO</span><h2>Databook da obra</h2><p>Custos, prazo e documentos reunidos para consulta do cliente.</p><strong>Clínica Dr. Clóvis</strong></div><div class="db-hero-icon">⌂</div></div><div class="db-notice">Exemplo visual: valores, datas, itens e documentos abaixo são fictícios. A obra ainda não foi encerrada.</div><div class="db-metrics"><article><small>Valor orçado</small><strong>R$ 4.800.000</strong><span>Valor de exemplo</span></article><article><small>Valor realizado</small><strong>R$ 4.520.000</strong><span>Valor de exemplo</span></article><article><small>Prazo da obra</small><strong>18 meses</strong><span>Período ilustrativo</span></article><article><small>Documentos</small><strong>12 arquivos</strong><span>Quantidade ilustrativa</span></article></div><div class="db-grid"><section class="db-card"><h3>Onde o valor foi aplicado</h3><p>Resumo por etapa da obra · valores demonstrativos</p><div class="db-cost"><span>Fundação</span><b>R$ 720.000</b></div><div class="db-bar"><i style="width:70%"></i></div><div class="db-cost"><span>Estrutura</span><b>R$ 1.150.000</b></div><div class="db-bar"><i style="width:90%"></i></div><div class="db-cost"><span>Instalações</span><b>R$ 630.000</b></div><div class="db-bar"><i style="width:55%"></i></div><small>Demais etapas não detalhadas neste exemplo.</small></section><section class="db-card"><h3>Documentos da obra</h3><p>Selecione uma categoria para consultar.</p><div class="db-folders"><button data-db-filter="Projetos">▤ <span>Projetos <small>Plantas e revisões</small></span> ›</button><button data-db-filter="Garantias">◇ <span>Garantias e manuais <small>Equipamentos e materiais</small></span> ›</button><button data-db-filter="Notas">▧ <span>Notas e pagamentos <small>NF, boleto e comprovante</small></span> ›</button><button data-db-filter="Fotos">▣ <span>Diário e fotos <small>Registros da execução</small></span> ›</button></div></section></div><section class="db-card db-lookup"><div class="db-lookup-head"><div><h3>Encontre um material ou documento</h3><p>Busque por item, fornecedor ou categoria.</p></div><button id="db-clear" class="button button-secondary">Ver todos</button></div><input id="db-search" type="search" placeholder="Buscar: caixa d’água, fornecedor, NF..." aria-label="Buscar no databook"><div id="db-results"></div></section><aside class="db-card"><h3>Linha do tempo da obra</h3><p>Início · Fundação · Estrutura · Instalações · Acabamentos · Entrega</p><small>As datas reais serão preenchidas quando estiverem disponíveis.</small></aside></div></main>
   </div>
 
   <div class="modal-backdrop" id="report-backdrop" hidden></div>
@@ -354,5 +356,6 @@
 <script src="area-report.js?v=7"></script>
 <script src="works.js?v=1.3.1"></script>
 <script src="app.js?v=1.3.2"></script>
+<script src="databook-demo.js"></script>
 </body>
 </html>
