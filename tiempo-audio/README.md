@@ -42,6 +42,40 @@ O piloto usa **instruções, exemplos e validação**; não altera pesos de um m
 
 Referências de implementação: [faster-whisper](https://github.com/SYSTRAN/faster-whisper) e [saídas estruturadas do Ollama](https://docs.ollama.com/capabilities/structured-outputs).
 
+## Recebimento de materiais e fotos da obra (especificação da próxima etapa)
+
+### No celular: registrar recebimento
+1. Na obra selecionada, tocar em **Registrar recebimento**. Fotografar o material entregue (e a etiqueta, quando útil) e a nota fiscal legível, incluindo todas as páginas. É possível anexar o PDF/XML original, se disponível. Um áudio opcional registra quantidade contada, avaria ou falta. Receber material nunca cria pedido novo.
+2. A IA lê a NF e sugere o pedido existente. Mostrar na mesma tela: obra, número do pedido, fornecedor, número/série da NF, itens e quantidade da nota, quantidade efetivamente contada (informada pelo responsável) e diferenças. Foto da entrega não comprova sozinha quantidade, estado ou conformidade; a conferência é do responsável.
+3. O responsável revisa e confirma. O sistema arquiva automaticamente os originais na pasta do pedido no Drive e liga o recebimento ao Diário. Devolver o link só depois de confirmar a gravação. Situação: **Conforme**, **Parcial**, **Divergência** ou **A conferir**. Recebimento parcial registra saldo pendente e não encerra o pedido. Divergências mantêm as evidências, não dão baixa como conformes e vão para revisão de Compras. Arquivar não aprova pagamento.
+
+### Como associar sem errar a pasta
+- Restrinja a busca à obra e aos pedidos que o usuário pode consultar. Use o número explícito lido no campo de referência ou nas observações da NF; compare com fornecedor e itens do pedido/ordem de compra, quando disponíveis. Valide a obra selecionada e o destinatário quando houver dados de referência. Número da NF não é número do pedido. Nunca vincule só por valor, proximidade de datas ou semelhança de descrição.
+- Sem número, apenas sugira candidatos dentro da mesma obra a partir de fornecedor, itens e data. Se houver dúvida, NF ilegível, obra em conflito ou nenhum pedido, mantenha os originais em **Recebimentos pendentes** da obra, com acesso restrito. Se a própria obra estiver incerta, segure na fila privada de triagem sem gravar numa pasta de obra. Peça a ação mínima: refazer foto, apontar pedido, ou confirmar **sem pedido**. Não invente vínculo. Compras pode resolver depois. Se uma NF reunir pedidos, exigir revisão e vincular o mesmo documento aos pedidos confirmados, sem dobrar o valor fiscal.
+- Identifique reenvios pelo ID do envio e hash dos arquivos; concilie a NF pela chave de acesso (ou emissor, número e série quando verificados), sem confundir nota repetida com um novo recebimento parcial. Atualize apenas registros e campos previstos no controle; não sobrescreva evidências anteriores, nem informe pagamento. Faça leitura de confirmação e mantenha trilha de correção.
+
+### Acervo fotográfico
+| Tipo | Destino e conteúdo |
+| --- | --- |
+| Recebimento | Originais na pasta do pedido correspondente, ou na fila restrita. O Diário recebe um registro com link e situação; não replica a NF. |
+| Evolução da obra | Galeria da obra por data, etapa e local (ex.: pavimento ou frente de trabalho). |
+| Atividades da obra | Registro do Diário por data, atividade e local; permite várias fotos por atividade e relacionar antes/depois quando informado. |
+
+Para cada evidência, guarde obra, autor autenticado, data/hora de envio, data do fato (se diferente e confirmada), local/etapa, legenda revisada, arquivo original e vínculo ao pedido ou ao diário. Preserve o original; se houver versão anotada, guarde como derivado. No Databook, separe o acervo interno da visão do cliente: só publique fotos de evolução/atividade aprovadas e permitidas, nunca NF, dados pessoais ou links internos por padrão.
+
+### Protótipo no WhatsApp (Muse)
+Use fotos fictícias ou anonimizadas para conferir se o Muse separa os três tipos, lê a nota e sinaliza o que não conseguiu confirmar. Sem conexão autorizada e testada com Tiempo/Drive e sem consultar o controle de pedidos, ele só monta o rascunho: não diz que achou, arquivou, deu baixa ou enviou.
+
+### Cenários de aceite para a equipe
+- Mesmo lote/pedido: foto do material + NF legível + contagem confirmada → ambos os originais no pedido correto e um registro no Diário.
+- Pedido de 50 unidades, chegam 30 contadas → parcial, saldo de 20, sem encerrar. Foto sozinha, sem contagem → a conferir.
+- Pedido ausente, dois candidatos ou leitura ruim → pendência sem vínculo automático. Número igual em obra diferente → bloqueio.
+- NF compartilhada e reenvio → mesmos originais referenciados, sem duplicar entrega ou despesa.
+- Foto de atividade sem NF → aceita no Diário; foto de evolução → aparece na galeria certa. Nenhuma NF aparece na visão do cliente.
+- Drive indisponível → não confirmar arquivamento; repetir com segurança após restabelecer.
+
+Esta extensão está documentada para implementação; não habilita leitura de imagens, arquivamento ou baixa no piloto atual.
+
 ## Casos de aceite com a equipe
 - Relato misto: diário + dois pedidos, quantidades corretas, sexta e início da locação na revisão.
 - Entrega e negativa: “Chegaram 20 sacos; não peça brita; amanhã vamos concretar”: nenhum pedido novo.
