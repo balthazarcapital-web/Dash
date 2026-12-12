@@ -76,6 +76,16 @@ Use fotos fictícias ou anonimizadas para conferir se o Muse separa os três tip
 
 Esta extensão está documentada para implementação; não habilita leitura de imagens, arquivamento ou baixa no piloto atual.
 
+## Relatórios PDF sob demanda (especificação)
+- Comandos por texto ou áudio: “Relatório do dia 10/12”, “Relatório do pedido Civil 21”, “Relatório da semana de 7 a 13/12”. A obra vem da sessão. Confirmar ano, categoria ou período somente se houver ambiguidade; mostrar o intervalo aplicado. Semana padrão de segunda a domingo no fuso da obra; se ainda estiver em andamento, indicar o corte. Não listar dias futuros como dias sem registro.
+- **Dia:** diário confirmado, clima observado, atividades por local e situação, fotos legendadas do trabalho e das entregas, ocorrências e pendências.
+- **Semana:** resumo do período, índice cronológico por dia, principais avanços, entregas e pendências. Mostrar dias passados sem registros como “sem diário confirmado”; isso não significa obra parada.
+- **Pedido:** itens e quantidade pedida, histórico de recebimentos confirmados com data, quantidade por entrega, fotos do material, saldo e divergências. Incluir atividades do Diário explicitamente relacionadas ao pedido; não inventar vínculo por data ou descrição parecida. Diferenciar “sem recebimento registrado”, “a conferir”, “parcial” e “recebimento conferido”. Se houver saldo, mostrar o que falta, respeitando unidades e itens.
+- **Consultar histórico:** em cada entrega/atividade, exibir data, referência legível e link autenticado para o registro de origem. No relatório de um dia, entregas anteriores pertinentes podem aparecer em **Histórico do pedido**, rotuladas com a data real, nunca como fatos do dia. Reconstruir saldos históricos até o corte, sem aplicar entregas futuras retroativamente.
+- **Perfil cliente:** só conteúdo liberado da própria obra, fotos aprovadas e status/datas permitidos. Não incluir NF, preços, dados fiscais, links privados ou anotações internas. **Perfil responsável:** incluir documentos, registros de conferência e ocorrências apenas dentro das permissões. Filtrar registros, fotos e links no servidor antes de montar o PDF; exportar não muda permissões. Manter data de emissão, período, obra, versão, paginação e legendas junto às imagens. Avisar se mídia autorizada não carregar; não trocar por foto de outro evento.
+- **Aceite:** pedido de 50 sacos com 30 registrados em 09/12 e 20 em 10/12 → dia 10 mostra entrada de 20 e aponta os 30 de 09/12 no histórico; relatório com corte no fim do dia 09 mostra saldo de 20; pedido completo mostra dois recebimentos e saldo zero. Testar PDF cliente sem NF nem links internos, PDF interno com acesso correto, reprovação de acesso a outra obra, foto indisponível e dia sem diário. Dados deste exemplo são fictícios.
+- Este fluxo é uma especificação para o Tiempo, não uma função já ligada ao aplicativo, WhatsApp ou Drive.
+
 ## Casos de aceite com a equipe
 - Relato misto: diário + dois pedidos, quantidades corretas, sexta e início da locação na revisão.
 - Entrega e negativa: “Chegaram 20 sacos; não peça brita; amanhã vamos concretar”: nenhum pedido novo.
